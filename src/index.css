@@ -1,0 +1,276 @@
+/* Global styles */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #222222;
+  line-height: 1.7;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Main page layout */
+
+.news-page {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 760px) minmax(150px, 1fr);
+  gap: 28px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px 30px;
+  align-items: start;
+}
+
+/* Article stays in the center */
+
+.article-container {
+  width: 100%;
+  min-width: 0;
+}
+
+.news-article {
+  width: 100%;
+  background: #ffffff;
+}
+
+/* Article heading */
+
+.article-header {
+  margin-bottom: 24px;
+}
+
+.category {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #c40000;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.article-header h1 {
+  margin: 0 0 18px;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #151515;
+}
+
+.article-summary {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #555555;
+}
+
+.article-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e5e5;
+  color: #666666;
+  font-size: 13px;
+}
+
+/* Article image placeholder */
+
+.article-image {
+  margin-bottom: 20px;
+}
+
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #eeeeee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #777777;
+  gap: 6px;
+}
+
+.image-placeholder span {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.image-placeholder small {
+  font-size: 13px;
+}
+
+.image-caption {
+  margin: 8px 0 0;
+  color: #666666;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Article action buttons */
+
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 0;
+  margin-bottom: 24px;
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.article-actions button {
+  padding: 7px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Main article text */
+
+.article-content {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #292929;
+  overflow-wrap: break-word;
+}
+
+.article-content p {
+  margin: 0 0 24px;
+}
+
+.article-content h2 {
+  margin: 42px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #c40000;
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 800;
+  color: #171717;
+}
+
+.article-content .article-end {
+  margin-top: 40px;
+  font-weight: 700;
+}
+
+/* Side advertisement spaces */
+
+.ad-space {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+  text-align: center;
+  color: #999999;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ad-placeholder {
+  width: 100%;
+  min-height: 600px;
+  margin-top: 12px;
+  background: #fafafa;
+  border: 1px dashed #dddddd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ad-placeholder span {
+  color: #888888;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.ad-placeholder small {
+  padding: 0 10px;
+  color: #aaaaaa;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* Advertisement spaces inside the article */
+
+.in-article-ad {
+  width: 100%;
+  min-height: 100px;
+  margin: 35px 0;
+  background: #fafafa;
+  border: 1px dashed #dddddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999999;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+  .news-page {
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .ad-space {
+    display: none;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .news-page {
+    padding: 16px;
+  }
+
+  .article-header h1 {
+    font-size: 28px;
+  }
+
+  .article-summary {
+    font-size: 16px;
+  }
+
+  .article-content {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .article-content h2 {
+    font-size: 19px;
+  }
+
+  .article-actions {
+    gap: 6px;
+  }
+
+  .article-actions button {
+    padding: 7px 9px;
+  }
+
+  .in-article-ad {
+    min-height: 80px;
+  }
+}
