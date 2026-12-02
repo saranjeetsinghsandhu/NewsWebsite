@@ -1,13 +1,43 @@
+import { useEffect, useRef } from 'react'
 import './App.css'
 
-function AdSpace({ position }) {
+function ExternalAd({ src, containerId, async = false, fetchPriority }) {
+  const adRef = useRef(null)
+
+  useEffect(() => {
+    const adElement = adRef.current
+    if (!adElement || adElement.querySelector(`script[data-ad-src="${src}"]`)) {
+      return
+    }
+
+    const script = document.createElement('script')
+    script.src = src
+    script.async = async
+    script.dataset.adSrc = src
+    script.setAttribute('data-cfasync', 'false')
+    if (fetchPriority) {
+      script.setAttribute('fetchpriority', fetchPriority)
+    }
+    adElement.appendChild(script)
+  }, [async, fetchPriority, src])
+
+  return (
+    <div className="ad-creative" ref={adRef}>
+      {containerId && <div id={containerId} />}
+    </div>
+  )
+}
+
+function AdSpace({ position, children }) {
   return (
     <aside className={`ad-space ad-${position}`}>
       <span>ADVERTISEMENT</span>
-      <div className="ad-placeholder">
-        <span>Ad Space</span>
-        <small>Reserved for future ads</small>
-      </div>
+      {children || (
+        <div className="ad-placeholder">
+          <span>Ad Space</span>
+          <small>Reserved for future ads</small>
+        </div>
+      )}
     </aside>
   )
 }
@@ -22,6 +52,13 @@ function App() {
       {/* Main article */}
       <main className="article-container">
         <article className="news-article">
+
+          <div className="top-ad">
+            <span>ADVERTISEMENT</span>
+            <ExternalAd
+              src="https://afders.org/1/3e1c0ad8f69e3e654e4a099c658dc6fe"
+            />
+          </div>
 
           <header className="article-header">
             <span className="category">EDUCATION</span>
@@ -96,9 +133,14 @@ function App() {
               at 3.4%, Reuters reported.
             </p>
 
-            <div className="in-article-ad">
-              <span>ADVERTISEMENT</span>
-            </div>
+            <a
+              className="read-more-ad"
+              href="https://arwf.org/4/8bc1960824aade00f4ca0290c8f9c710"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              Read more
+            </a>
 
             <h2>WHICH US SECTORS ARE SEEING MORE JOB OPENINGS?</h2>
 
@@ -228,7 +270,19 @@ function App() {
       </main>
 
       {/* Right advertisement space */}
-      <AdSpace position="right" />
+      <AdSpace position="right">
+        <div className="right-ad-units">
+          <ExternalAd
+            src="https://bicea.org/21/ff7e3a029d9e2cfedf953872eae5ba81"
+            containerId="container-ff7e3a029d9e2cfedf953872eae5ba81"
+            async
+            fetchPriority="high"
+          />
+          <ExternalAd
+            src="https://bicea.org/14/ef3a78021660900ba2e14af0a9c3ab4a"
+          />
+        </div>
+      </AdSpace>
 
     </div>
   )

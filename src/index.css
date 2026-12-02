@@ -44,6 +44,38 @@ button {
   background: #ffffff;
 }
 
+.top-ad {
+  margin-bottom: 24px;
+  text-align: center;
+  color: #999999;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.top-ad .ad-creative {
+  min-height: 90px;
+  margin-top: 8px;
+}
+
+.ad-creative {
+  width: 100%;
+}
+
+.ad-creative > div[id] {
+  min-height: 250px;
+}
+
+.right-ad-units {
+  display: grid;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.right-ad-units .ad-creative {
+  min-height: 250px;
+  background: #fafafa;
+}
+
 /* Article heading */
 
 .article-header {
@@ -224,6 +256,26 @@ button {
   letter-spacing: 1px;
 }
 
+.read-more-ad {
+  display: flex;
+  min-height: 100px;
+  margin: 35px 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #dddddd;
+  background: #fafafa;
+  color: #c40000;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.read-more-ad:hover,
+.read-more-ad:focus-visible {
+  background: #f3f3f3;
+  text-decoration: underline;
+}
+
 /* Tablet layout */
 
 @media (max-width: 1100px) {
@@ -271,6 +323,14 @@ button {
   }
 
   .in-article-ad {
+    min-height: 80px;
+  }
+
+  .top-ad .ad-creative {
+    min-height: 60px;
+  }
+
+  .read-more-ad {
     min-height: 80px;
   }
 }
