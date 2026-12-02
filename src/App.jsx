@@ -42,12 +42,42 @@ function AdSpace({ position, children }) {
   )
 }
 
+function LeftRailAd() {
+  const adRef = useRef(null)
+
+  useEffect(() => {
+    const adElement = adRef.current
+    const src = 'https://bicea.org/22/81522b43b62cda0dc32684847e4baeef'
+    if (!adElement || adElement.querySelector(`script[data-ad-src="${src}"]`)) {
+      return
+    }
+
+    window.atOptions = {
+      key: '81522b43b62cda0dc32684847e4baeef',
+      format: 'iframe',
+      height: 60,
+      width: 468,
+      params: {},
+    }
+
+    const script = document.createElement('script')
+    script.src = src
+    script.dataset.adSrc = src
+    script.setAttribute('data-cfasync', 'false')
+    adElement.appendChild(script)
+  }, [])
+
+  return <div className="left-ad-creative" ref={adRef} />
+}
+
 function App() {
   return (
     <div className="news-page">
 
       {/* Left advertisement space */}
-      <AdSpace position="left" />
+      <AdSpace position="left">
+        <LeftRailAd />
+      </AdSpace>
 
       {/* Main article */}
       <main className="article-container">
